@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — mithunkomalaselvan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070708;
+      --text-primary: #f4f4f5;
+      --text-secondary: rgba(244, 244, 245, 0.56);
+      --text-muted: rgba(244, 244, 245, 0.34);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-bg-hover: rgba(255, 255, 255, 0.12);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.light {
+      --bg: #f5f5f7;
+      --text-primary: #09090b;
+      --text-secondary: rgba(9, 9, 11, 0.62);
+      --text-muted: rgba(9, 9, 11, 0.42);
+      --border-subtle: rgba(0, 0, 0, 0.12);
+      --pill-bg: rgba(0, 0, 0, 0.05);
+      --pill-bg-hover: rgba(0, 0, 0, 0.1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s var(--ease-out-expo), color 0.45s var(--ease-out-expo);
+      overflow-x: clip;
+    }
+
+    .page-shell {
+      max-width: 1480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 24px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* ---------------- Sticky Top Bar with Difference Blend ---------------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 4px 0;
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      color: #ffffff;
+      mix-blend-mode: difference;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(32px, 6.5vw, 100px);
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .back-home:hover {
+      opacity: 0.72;
+    }
+
+    .back-home:hover svg {
+      transform: translateX(-3px);
+    }
+
+    .back-home svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+
+    .brand-role {
+      color: #ffffff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .location-time {
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-toggle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo);
+      position: relative;
+    }
+
+    .theme-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.2);
+    }
+
+    /* ---------------- Contact Hero ---------------- */
+    .contact-main {
+      margin-top: clamp(56px, 9vh, 104px);
+    }
+
+    .contact-header {
+      animation: fadeSlideUp 0.65s var(--ease-out-expo) both;
+    }
+
+    .contact-title {
+      font-size: clamp(3.8rem, 9.5vw, 8.6rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: var(--text-primary);
+      margin-bottom: clamp(24px, 4vh, 40px);
+    }
+
+    .contact-subtitle {
+      max-width: 720px;
+      font-size: clamp(1.3rem, 2.1vw, 1.95rem);
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--text-secondary);
+    }
+
+    /* ---------------- Direct Contact Rows ---------------- */
+    .direct-contact-list {
+      margin-top: clamp(56px, 8vh, 88px);
+      border-top: 1px solid var(--border-subtle);
+      animation: fadeSlideUp 0.75s 0.08s var(--ease-out-expo) both;
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 0.6fr 1.4fr auto;
+      align-items: center;
+      gap: 24px;
+      padding: clamp(24px, 3.5vh, 36px) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .contact-row-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    .contact-row-link {
+      font-size: clamp(1.35rem, 2.6vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      text-decoration: none;
+      width: fit-content;
+      word-break: break-word;
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+    }
+
+    .contact-row-link:hover {
+      opacity: 0.7;
+      transform: translateX(4px);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 7px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.25s ease, transform 0.2s var(--ease-out-expo);
+    }
+
+    .action-btn:hover {
+      background: var(--pill-bg-hover);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ---------------- Minimal Footer ---------------- */
+    .site-footer {
+      margin-top: clamp(96px, 14vh, 160px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 32px 0 48px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: 24px;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .footer-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-value,
+    .footer-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      width: fit-content;
+      word-break: break-word;
+      transition: opacity 0.25s ease;
+    }
+
+    .footer-link:hover {
+      opacity: 0.65;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 1024px) {
+      .site-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-right {
+        gap: 18px;
+      }
+      .brand-role {
+        display: none;
+      }
+      .contact-row {
+        grid-template-columns: 1fr auto;
+        row-gap: 8px;
+      }
+      .contact-row-label {
+        grid-column: 1 / -1;
+      }
+      .site-footer {
+        grid-template-columns: 1fr;
+        row-gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div>
+      <!-- Sticky Header (Difference Blend Mode) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="index.html" class="back-home">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Home</span>
+          </a>
+          <span class="brand-role">AI Design Engineer</span>
+        </div>
+        <div class="topbar-right">
+          <span class="location-time" id="liveClock">Coimbatore · 3:25 PM</span>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Toggle light or dark mode"
+            title="Toggle theme"
+          ></button>
+        </div>
+      </header>
+
+      <!-- Contact Main Content -->
+      <main class="contact-main">
+        <section class="contact-header">
+          <h1 class="contact-title">Contact</h1>
+          <p class="contact-subtitle">
+            Reach out directly via phone, email, Behance, or LinkedIn to connect, collaborate, or discuss opportunities.
+          </p>
+        </section>
+
+        <!-- Direct Contact Rows -->
+        <section class="direct-contact-list" aria-label="Direct Contact Information">
+          <div class="contact-row">
+            <span class="contact-row-label">Phone</span>
+            <a href="tel:+917448372654" class="contact-row-link">(+91) 74483 72654</a>
+            <button type="button" class="action-btn copy-btn" data-copy="+91 74483 72654">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-row-label">Email</span>
+            <a href="mailto:mithunkomalaselvan5@gmail.com" class="contact-row-link">mithunkomalaselvan5@gmail.com</a>
+            <button type="button" class="action-btn copy-btn" data-copy="mithunkomalaselvan5@gmail.com">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-row-label">Behance</span>
+            <a
+              href="https://www.behance.net/mithunkomalas"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row-link"
+            >
+              behance.net/mithunkomalas
+            </a>
+            <a
+              href="https://www.behance.net/mithunkomalas"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-btn"
+            >
+              Open <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-row-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/mithun-komalaselvan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-row-link"
+            >
+              linkedin.com/in/mithun-komalaselvan
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mithun-komalaselvan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="action-btn"
+            >
+              Open <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Updated Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-col">
+        <div class="footer-item">
+          <span class="footer-label">Email</span>
+          <a href="mailto:mithunkomalaselvan5@gmail.com" class="footer-link">mithunkomalaselvan5@gmail.com</a>
+        </div>
+        <div class="footer-item">
+          <span class="footer-label">Location</span>
+          <span class="footer-value">Coimbatore, Tamil Nadu</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-item">
+          <span class="footer-label">Phone</span>
+          <a href="tel:+917448372654" class="footer-link">(+91) 74483 72654</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-item">
+          <span class="footer-label">Behance</span>
+          <a href="https://www.behance.net/mithunkomalas" target="_blank" rel="noopener noreferrer" class="footer-link">
+            behance.net/mithunkomalas
+          </a>
+        </div>
+        <div class="footer-item">
+          <span class="footer-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/mithun-komalaselvan" target="_blank" rel="noopener noreferrer" class="footer-link">
+            linkedin.com/in/mithun-komalaselvan
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Quick Links">
+        <div class="footer-item">
+          <span class="footer-label">Quick Links</span>
+          <ul class="footer-nav-list">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About</a></li>
+            <li><a href="portfolio.html" class="footer-link">Projects</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">Resume</a></li>
+          </ul>
+        </div>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Sync Theme Preference
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light");
+    }
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+      );
+    });
+
+    // 2. Live Clock (Coimbatore / IST)
+    const clockEl = document.getElementById("liveClock");
+    function updateClock() {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(new Date());
+      clockEl.textContent = `Coimbatore · ${formatted}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // 3. One-Click Copy for Phone & Email
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const value = btn.getAttribute("data-copy");
+        navigator.clipboard.writeText(value).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = "Copied";
+          setTimeout(() => {
+            btn.textContent = originalText;
+          }, 1800);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

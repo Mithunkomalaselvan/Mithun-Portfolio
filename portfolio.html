@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — mithunkomalaselvan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070708;
+      --text-primary: #f4f4f5;
+      --text-secondary: rgba(244, 244, 245, 0.56);
+      --card-bg: #111113;
+      --card-bg-hover: #161619;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(255, 255, 255, 0.22);
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.light {
+      --bg: #f5f5f7;
+      --text-primary: #09090b;
+      --text-secondary: rgba(9, 9, 11, 0.62);
+      --card-bg: #e7e7eb;
+      --card-bg-hover: #dedee4;
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-border-hover: rgba(0, 0, 0, 0.22);
+      --border-subtle: rgba(0, 0, 0, 0.12);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.45s var(--ease-out-expo), color 0.45s var(--ease-out-expo);
+      overflow-x: clip;
+    }
+
+    .page-shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 18px 24px 0;
+    }
+
+    /* ---------------- Sticky Top Bar with Difference Blend ---------------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      padding: 4px 0;
+      position: sticky;
+      top: 18px;
+      z-index: 100;
+      color: #ffffff;
+      mix-blend-mode: difference;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: clamp(32px, 6.5vw, 100px);
+    }
+
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .back-home:hover {
+      opacity: 0.72;
+    }
+
+    .back-home:hover svg {
+      transform: translateX(-3px);
+    }
+
+    .back-home svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+
+    .brand-role {
+      color: #ffffff;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 64px;
+    }
+
+    .location-time {
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theme-toggle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out-expo);
+      position: relative;
+    }
+
+    .theme-toggle::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.2);
+    }
+
+    /* ---------------- Header ---------------- */
+    .projects-header {
+      margin-top: clamp(48px, 8vh, 92px);
+    }
+
+    .projects-title {
+      font-size: clamp(3.8rem, 9.5vw, 8.6rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.96;
+      color: var(--text-primary);
+      margin-bottom: clamp(24px, 4vh, 38px);
+    }
+
+    /* ---------------- Bento Grid ---------------- */
+    .projects-grid {
+      margin-top: clamp(28px, 4vh, 44px);
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      grid-column: span 6;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px 14px 18px;
+      color: inherit;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition:
+        background-color 0.35s var(--ease-out-expo),
+        border-color 0.35s var(--ease-out-expo),
+        transform 0.45s var(--ease-out-expo);
+    }
+
+    .project-card:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
+      transform: translateY(-4px);
+    }
+
+    /* Image Holder: resizes image to fit inside without cropping */
+    .image-holder {
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+    }
+
+    body.light .image-holder {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .project-image {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .project-card:hover .project-image {
+      transform: scale(1.03);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 4px 2px;
+    }
+
+    .project-name {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .project-card:hover .project-name {
+      transform: translateX(4px);
+    }
+
+    .card-action {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      flex-shrink: 0;
+      transition:
+        background-color 0.35s var(--ease-out-expo),
+        color 0.35s var(--ease-out-expo),
+        border-color 0.35s var(--ease-out-expo),
+        transform 0.35s var(--ease-out-expo);
+    }
+
+    .card-action svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .project-card:hover .card-action {
+      background-color: var(--text-primary);
+      border-color: var(--text-primary);
+      color: var(--bg);
+      transform: scale(1.06);
+    }
+
+    .project-card:hover .card-action svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* ---------------- Footer ---------------- */
+    .site-footer {
+      margin-top: clamp(88px, 12vh, 140px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0 44px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 32px;
+      row-gap: 28px;
+      align-items: start;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .footer-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .footer-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    .footer-value,
+    .footer-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      width: fit-content;
+      word-break: break-word;
+      transition: opacity 0.25s ease;
+    }
+
+    .footer-link:hover,
+    .footer-link:focus-visible {
+      opacity: 0.65;
+    }
+
+    .footer-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-bottom {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar-right {
+        gap: 18px;
+      }
+      .brand-role {
+        display: none;
+      }
+      .project-card {
+        grid-column: span 12;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Sticky Header -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <a href="index.html" class="back-home">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Home</span>
+        </a>
+        <span class="brand-role">AI Design Engineer</span>
+      </div>
+      <div class="topbar-right">
+        <span class="location-time" id="liveClock">Coimbatore · 9:13 PM</span>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light or dark mode"
+          title="Toggle theme"
+        ></button>
+      </div>
+    </header>
+
+    <!-- Header -->
+    <section class="projects-header">
+      <h1 class="projects-title">Projects</h1>
+    </section>
+
+    <!-- Projects Grid -->
+    <main class="projects-grid">
+      <!-- 1. Parkhere -->
+      <a href="parkhere.html" class="project-card">
+        <figure class="image-holder">
+          <img
+            src="post/about/Slide 4_3 - 2.jpg"
+            alt="Parkhere mobile parking booking UI preview"
+            class="project-image"
+            loading="lazy"
+          />
+        </figure>
+        <div class="project-footer">
+          <h2 class="project-name">Parkhere - Brand Identity &amp; UI/UX Design</h2>
+          <span class="card-action" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 2. Social Media Design Collection -->
+      <a href="Socialmedia design.html" class="project-card">
+        <figure class="image-holder">
+          <img
+            src="post/about/er.png"
+            alt="Social media campaign posters and carousel designs"
+            class="project-image"
+            loading="lazy"
+          />
+        </figure>
+        <div class="project-footer">
+          <h2 class="project-name">Social Media Design Collection | Creative Works</h2>
+          <span class="card-action" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 3. BLACK TICKET -->
+      <a href="blackticket.html" class="project-card">
+        <figure class="image-holder">
+          <img
+            src="post/about/44.png"
+            alt="BLACK TICKET logo and brand identity card"
+            class="project-image"
+            loading="lazy"
+          />
+        </figure>
+        <div class="project-footer">
+          <h2 class="project-name">BLACK TICKET® | Logo Design &amp; Brand Identity</h2>
+          <span class="card-action" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- 4. Aaraa -->
+      <a href="aaraa.html" class="project-card">
+        <figure class="image-holder">
+          <img
+            src="post/about/22.png"
+            alt="Aaraa sarees and salwars brand identity presentation"
+            class="project-image"
+            loading="lazy"
+          />
+        </figure>
+        <div class="project-footer">
+          <h2 class="project-name">Aaraa - Brand Identity Design | Sarees &amp; Salwars</h2>
+          <span class="card-action" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    </main>
+
+    <!-- Updated Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-item">
+            <span class="footer-label">Email</span>
+            <a href="mailto:mithunkomalaselvan5@gmail.com" class="footer-link">
+              mithunkomalaselvan5@gmail.com
+            </a>
+          </div>
+          <div class="footer-item">
+            <span class="footer-label">Location</span>
+            <span class="footer-value">Coimbatore, Tamil Nadu</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-item">
+            <span class="footer-label">Phone</span>
+            <a href="tel:+917448372654" class="footer-link">(+91) 74483 72654</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-item">
+            <span class="footer-label">Behance</span>
+            <a
+              href="https://www.behance.net/mithunkomalas"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              behance.net/mithunkomalas
+            </a>
+          </div>
+          <div class="footer-item">
+            <span class="footer-label">LinkedIn</span>
+            <a
+              href="https://www.linkedin.com/in/mithun-komalaselvan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link"
+            >
+              linkedin.com/in/mithun-komalaselvan
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Quick Links">
+          <div class="footer-item">
+            <span class="footer-label">Quick Links</span>
+            <ul class="footer-nav-list">
+              <li><a href="index.html" class="footer-link">Home</a></li>
+              <li><a href="about.html" class="footer-link">About</a></li>
+              <li><a href="portfolio.html" class="footer-link">Projects</a></li>
+              <li><a href="contact.html" class="footer-link">Contact</a></li>
+              <li>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">
+                  Resume
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="footerYear">2026</span> Mithun Komalaselvan. All rights reserved.</span>
+        <span>Coimbatore, Tamil Nadu</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("theme") === "light") {
+      document.body.classList.add("light");
+    }
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      localStorage.setItem(
+        "theme",
+        document.body.classList.contains("light") ? "light" : "dark"
+      );
+    });
+
+    const clockEl = document.getElementById("liveClock");
+    function updateClock() {
+      const formatted = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true,
+      }).format(new Date());
+      clockEl.textContent = `Coimbatore · ${formatted}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    const footerYearEl = document.getElementById("footerYear");
+    if (footerYearEl) {
+      footerYearEl.textContent = String(new Date().getFullYear());
+    }
+  </script>
+</body>
+</html>
